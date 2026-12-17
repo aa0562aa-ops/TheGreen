@@ -370,9 +370,11 @@ def auto_collect_my_recent_bids(api_key, biz_no, days_back=730, target_count=10,
             "inqryEndDt": cur_end.strftime("%Y%m%d2359"),
         }
         items, err = call_g2b_api(openg_list_url, params)
-        if err:
-            pbar.empty()
-            return pd.DataFrame(), err
+        if err2:
+                pbar.empty()
+                return pd.DataFrame(), f"참여업체 조회 중 API 오류 발생: {err2}"
+            if not compt_items:
+                continue
 
         items.sort(key=lambda x: str(x.get("opengDt", "")), reverse=True)
         for it in items:
